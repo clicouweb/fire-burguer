@@ -4,14 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Fire Burguer · Hambúrguer na brasa em Guarulhos</title>
-<meta name="description" content="Hambúrgueres artesanais na brasa, a lendária Fire Box de fritas com cheddar e bacon, e sobremesas. Peça pelo WhatsApp. Guarulhos, aberto todo dia até meia-noite.">
+<meta name="description" content="Hambúrgueres artesanais na brasa, a Batata Fire Box com cheddar e bacon, combos e milk shakes. Peça pelo WhatsApp, iFood ou 99Food. Guarulhos, todo dia até meia-noite.">
 <meta property="og:title" content="Fire Burguer · Hambúrguer na brasa em Guarulhos">
-<meta property="og:description" content="Os melhores artesanais de Guarulhos. Peça já no WhatsApp.">
-<meta property="og:image" content="assets/hero.jpg">
+<meta property="og:description" content="Os melhores artesanais de Guarulhos. Nota 5,0 no Google. Peça já!">
+<meta property="og:image" content="assets/hero-explode.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,600;0,800;0,900&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="assets/hero.jpg">
+<link rel="preload" as="image" href="assets/hero-explode.jpg">
 <style>
   :root{
     --char:#140d0a; --char2:#1d1310; --char3:#271a15;
@@ -21,30 +21,24 @@
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
-  body{font-family:'Figtree',system-ui,sans-serif;background:var(--char);color:var(--cream);
-    line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  body{font-family:'Figtree',system-ui,sans-serif;background:var(--char);color:var(--cream);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
   h1,h2,h3,.display{font-family:'Archivo',sans-serif;line-height:1.03;letter-spacing:-.02em}
   a{color:inherit;text-decoration:none}
   img,svg{display:block;max-width:100%}
   .wrap{max-width:var(--maxw);margin:0 auto;padding:0 22px}
   .pad{padding:66px 0}
 
-  .btn{display:inline-flex;align-items:center;gap:10px;font-family:'Figtree';font-weight:700;font-size:1.02rem;
-    padding:15px 26px;border-radius:999px;border:0;cursor:pointer;
-    background:linear-gradient(180deg,#25d366,#1aa851);color:#07240f;
-    box-shadow:0 10px 30px rgba(37,211,102,.35);transition:transform .15s,box-shadow .15s}
+  .btn{display:inline-flex;align-items:center;gap:10px;font-family:'Figtree';font-weight:700;font-size:1.02rem;padding:15px 26px;border-radius:999px;border:0;cursor:pointer;background:linear-gradient(180deg,#25d366,#1aa851);color:#07240f;box-shadow:0 10px 30px rgba(37,211,102,.35);transition:transform .15s,box-shadow .15s}
   .btn:hover{transform:translateY(-2px);box-shadow:0 16px 40px rgba(37,211,102,.45)}
   .btn:focus-visible{outline:3px solid var(--flame);outline-offset:3px}
   .btn svg{width:20px;height:20px}
   .btn-ghost{background:transparent;color:var(--cream);border:1.5px solid var(--line);box-shadow:none}
   .btn-ghost:hover{border-color:var(--ember);color:var(--flame)}
 
-  /* header */
   header{position:sticky;top:0;z-index:50;background:rgba(20,13,10,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
   .nav{display:flex;align-items:center;justify-content:space-between;height:66px}
   .brand{display:flex;align-items:center;gap:10px;font-family:'Archivo';font-weight:900;font-size:1.25rem}
-  .brand .fl{width:26px;height:30px}
-  .brand b{color:var(--flame)}
+  .brand .fl{width:26px;height:30px}.brand b{color:var(--flame)}
   .nav-right{display:flex;align-items:center;gap:18px}
   .nav-links{display:none;gap:26px;font-weight:600;color:var(--smoke)}
   .nav-links a:hover{color:var(--cream)}
@@ -52,50 +46,40 @@
   .nav .btn{padding:11px 20px;font-size:.95rem}
   @media(min-width:900px){.nav-links{display:flex}}
 
-  /* hero */
   .hero{position:relative;overflow:hidden;padding:48px 0 44px}
-  .hero::before{content:"";position:absolute;inset:0;z-index:0;
-    background:radial-gradient(55% 60% at 80% 20%,rgba(255,90,31,.20),rgba(255,90,31,0) 70%)}
+  .hero::before{content:"";position:absolute;inset:0;z-index:0;background:radial-gradient(55% 60% at 80% 20%,rgba(255,90,31,.20),rgba(255,90,31,0) 70%)}
   .hero-grid{position:relative;z-index:1;display:grid;gap:34px;align-items:center}
   @media(min-width:900px){.hero-grid{grid-template-columns:1.05fr .95fr}}
-  .badge{display:inline-flex;align-items:center;gap:9px;background:var(--char3);border:1px solid var(--line);
-    padding:8px 15px;border-radius:999px;font-weight:600;font-size:.9rem}
+  .badge{display:inline-flex;align-items:center;gap:9px;background:var(--char3);border:1px solid var(--line);padding:8px 15px;border-radius:999px;font-weight:600;font-size:.9rem}
   .badge .stars{color:var(--flame);letter-spacing:2px}
   .hero h1{font-size:clamp(2.7rem,8.5vw,4.7rem);font-weight:900;margin:22px 0 0;text-transform:uppercase}
-  .hero h1 .lit{color:transparent;background:linear-gradient(180deg,var(--flame),var(--ember) 60%,var(--coal));
-    -webkit-background-clip:text;background-clip:text}
+  .hero h1 .lit{color:transparent;background:linear-gradient(180deg,var(--flame),var(--ember) 60%,var(--coal));-webkit-background-clip:text;background-clip:text}
   .hero p.sub{font-size:1.14rem;color:var(--smoke);max-width:46ch;margin:18px 0 28px}
   .hero-cta{display:flex;flex-wrap:wrap;gap:13px}
   .hero-meta{display:flex;gap:20px;margin-top:24px;flex-wrap:wrap;color:var(--smoke);font-size:.9rem;font-weight:600}
   .hero-meta span{display:flex;align-items:center;gap:8px}
   .hero-meta .dot{width:7px;height:7px;border-radius:50%;background:var(--ember);box-shadow:0 0 10px var(--ember)}
   .hero-photo{position:relative;justify-self:center;width:min(440px,88vw)}
-  .hero-photo .glow{position:absolute;inset:-8%;background:radial-gradient(50% 50% at 50% 60%,rgba(255,90,31,.5),rgba(255,90,31,0) 70%);filter:blur(8px)}
-  .hero-photo img{position:relative;border-radius:22px;border:1px solid var(--line);
-    box-shadow:0 30px 60px rgba(0,0,0,.55);width:100%;aspect-ratio:4/5;object-fit:cover}
-  .hero-photo .tag{position:absolute;left:-10px;bottom:22px;z-index:2;background:var(--coal);color:#fff;
-    font-family:'Archivo';font-weight:800;font-size:.9rem;padding:10px 16px;border-radius:12px;
-    box-shadow:0 10px 24px rgba(0,0,0,.4);transform:rotate(-3deg)}
+  .hero-photo .glow{position:absolute;inset:-8%;background:radial-gradient(50% 50% at 50% 55%,rgba(255,90,31,.5),rgba(255,90,31,0) 70%);filter:blur(8px)}
+  .hero-photo img{position:relative;border-radius:22px;border:1px solid var(--line);box-shadow:0 30px 60px rgba(0,0,0,.55);width:100%;aspect-ratio:1/1;object-fit:cover}
+  .hero-photo .tag{position:absolute;left:-10px;bottom:22px;z-index:2;background:var(--coal);color:#fff;font-family:'Archivo';font-weight:800;font-size:.9rem;padding:10px 16px;border-radius:12px;box-shadow:0 10px 24px rgba(0,0,0,.4);transform:rotate(-3deg)}
 
-  /* strip */
   .strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--char2)}
   .strip .wrap{display:grid;grid-template-columns:repeat(3,1fr)}
   .strip div{padding:20px 14px;text-align:center;border-right:1px solid var(--line)}
   .strip div:last-child{border-right:0}
   .strip b{display:block;font-family:'Archivo';font-weight:800;color:var(--flame);font-size:1.05rem}
   .strip small{color:var(--smoke);font-size:.82rem;font-weight:600}
-  @media(max-width:560px){.strip b{font-size:.9rem}.strip small{font-size:.7rem}}
+  @media(max-width:560px){.strip b{font-size:.86rem}.strip small{font-size:.68rem}}
 
   .shead{max-width:42ch}
   .shead .eye{color:var(--ember);font-weight:700;font-size:.95rem}
   .shead h2{font-size:clamp(2rem,5.5vw,3rem);font-weight:900;text-transform:uppercase;margin-top:6px}
   .shead p{color:var(--smoke);margin-top:12px;font-size:1.05rem}
 
-  /* menu */
   .menu{margin-top:36px;display:grid;gap:20px}
   @media(min-width:720px){.menu{grid-template-columns:repeat(2,1fr)}}
-  .card{background:var(--char2);border:1px solid var(--line);border-radius:20px;overflow:hidden;
-    display:flex;flex-direction:column;transition:transform .2s,border-color .2s}
+  .card{background:var(--char2);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,border-color .2s}
   .card:hover{transform:translateY(-3px);border-color:rgba(255,90,31,.5)}
   .card .ph{position:relative;aspect-ratio:16/11;overflow:hidden;background:var(--char3)}
   .card .ph img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
@@ -105,18 +89,24 @@
   .card h3{font-size:1.28rem;font-weight:800}
   .card .price{font-family:'Archivo';font-weight:800;font-size:1.25rem;color:var(--flame);white-space:nowrap}
   .card p{color:var(--smoke);font-size:.95rem}
-  .card .tag{align-self:flex-start;font-size:.64rem;font-weight:700;background:var(--coal);color:#fff;
-    padding:3px 8px;border-radius:6px;letter-spacing:.05em;margin-top:2px}
+  .card .tag{align-self:flex-start;font-size:.64rem;font-weight:700;background:var(--coal);color:#fff;padding:3px 8px;border-radius:6px;letter-spacing:.05em;margin-top:2px}
+  .menu-note{margin-top:22px;text-align:center;color:var(--smoke);font-size:.98rem}
 
-  /* gallery */
   .gal{margin-top:34px;display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
   @media(min-width:760px){.gal{grid-template-columns:repeat(4,1fr)}}
   .gal a{border-radius:14px;overflow:hidden;aspect-ratio:1/1;border:1px solid var(--line)}
   .gal img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
   .gal a:hover img{transform:scale(1.07)}
 
-  /* AI */
-  .ai{background:linear-gradient(180deg,var(--char2),var(--char))}
+  /* about */
+  .about{background:linear-gradient(180deg,var(--char2),var(--char))}
+  .about-grid{display:grid;gap:30px;align-items:center}
+  @media(min-width:860px){.about-grid{grid-template-columns:1fr 1fr}}
+  .about p{color:var(--smoke);font-size:1.06rem;margin-top:14px}
+  .about-ph{display:grid;grid-template-columns:1.2fr 1fr;gap:12px}
+  .about-ph img{width:100%;height:100%;object-fit:cover;border-radius:16px;border:1px solid var(--line)}
+  .about-ph img:first-child{grid-row:span 1}
+
   .ai-grid{display:grid;gap:40px;align-items:center}
   @media(min-width:900px){.ai-grid{grid-template-columns:1fr auto}}
   .ai-feats{margin-top:24px;display:grid;gap:14px}
@@ -140,7 +130,6 @@
   .replay{margin-top:14px;display:inline-flex;align-items:center;gap:8px;background:none;border:1px solid var(--line);color:var(--smoke);padding:9px 16px;border-radius:999px;cursor:pointer;font-family:'Figtree';font-weight:600;font-size:.85rem}
   .replay:hover{color:var(--flame);border-color:var(--flame)}
 
-  /* steps */
   .steps{display:grid;gap:18px;margin-top:34px}
   @media(min-width:760px){.steps{grid-template-columns:repeat(3,1fr)}}
   .step{padding:26px 22px;border-radius:18px;background:var(--char2);border:1px solid var(--line)}
@@ -148,7 +137,6 @@
   .step h3{font-size:1.2rem;margin:14px 0 6px;font-weight:800}
   .step p{color:var(--smoke);font-size:.95rem}
 
-  /* location */
   .loc-grid{display:grid;gap:26px;margin-top:34px}
   @media(min-width:820px){.loc-grid{grid-template-columns:1fr 1.1fr}}
   .loc-card{background:var(--char2);border:1px solid var(--line);border-radius:18px;padding:26px}
@@ -166,8 +154,10 @@
   footer{border-top:1px solid var(--line);background:var(--char2);padding:40px 0 30px}
   .foot{display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between;align-items:center}
   .foot .brand{font-size:1.1rem}
-  .foot .fr{display:flex;align-items:center;gap:18px}
+  .foot .fr{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
   .foot small{color:var(--smoke);font-size:.85rem}
+  .foot .glink{color:var(--smoke);font-weight:600;font-size:.85rem}
+  .foot .glink:hover{color:var(--flame)}
   .credit{margin-top:22px;padding-top:18px;border-top:1px solid var(--line);text-align:center;color:var(--smoke);font-size:.82rem}
   .credit a{color:var(--flame);font-weight:600}
 
@@ -175,7 +165,6 @@
   .fab svg{width:30px;height:30px}
   @keyframes bob{50%{transform:translateY(-6px)}}
   @media(min-width:900px){.fab{display:none}}
-
   @media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
 </style>
 </head>
@@ -196,7 +185,7 @@
         <a href="#ia">Atendente IA</a>
         <a href="#local">Onde estamos</a>
       </nav>
-      <a class="ig" href="https://www.instagram.com/fireburger.sp/" target="_blank" rel="noopener" aria-label="Instagram">
+      <a class="ig" href="https://www.instagram.com/fireburguer.ofc/" target="_blank" rel="noopener" aria-label="Instagram @fireburguer.ofc">
         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.2c3.2 0 3.6 0 4.9.07 1.2.06 1.8.25 2.2.42.56.22.96.48 1.38.9.42.42.68.82.9 1.38.17.4.36 1 .42 2.2.06 1.3.07 1.7.07 4.9s0 3.6-.07 4.9c-.06 1.2-.25 1.8-.42 2.2a3.7 3.7 0 01-.9 1.38c-.42.42-.82.68-1.38.9-.4.17-1 .36-2.2.42-1.3.06-1.7.07-4.9.07s-3.6 0-4.9-.07c-1.2-.06-1.8-.25-2.2-.42a3.7 3.7 0 01-1.38-.9 3.7 3.7 0 01-.9-1.38c-.17-.4-.36-1-.42-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.07-4.9c.06-1.2.25-1.8.42-2.2.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.4-.17 1-.36 2.2-.42C8.4 2.2 8.8 2.2 12 2.2zm0 1.8c-3.1 0-3.5 0-4.7.07-.9.04-1.4.2-1.7.32-.43.17-.74.37-1.06.69-.32.32-.52.63-.69 1.06-.12.3-.28.8-.32 1.7C3.8 8.5 3.8 8.9 3.8 12s0 3.5.07 4.7c.04.9.2 1.4.32 1.7.17.43.37.74.69 1.06.32.32.63.52 1.06.69.3.12.8.28 1.7.32 1.2.06 1.6.07 4.7.07s3.5 0 4.7-.07c.9-.04 1.4-.2 1.7-.32.43-.17.74-.37 1.06-.69.32-.32.52-.63.69-1.06.12-.3.28-.8.32-1.7.06-1.2.07-1.6.07-4.7s0-3.5-.07-4.7c-.04-.9-.2-1.4-.32-1.7a2.9 2.9 0 00-.69-1.06 2.9 2.9 0 00-1.06-.69c-.3-.12-.8-.28-1.7-.32C15.5 4 15.1 4 12 4zm0 3.06A4.94 4.94 0 1012 17a4.94 4.94 0 000-9.88zm0 1.8a3.14 3.14 0 110 6.28 3.14 3.14 0 010-6.28zm5.14-.9a1.15 1.15 0 100 2.3 1.15 1.15 0 000-2.3z"/></svg>
       </a>
       <a class="btn" href="https://wa.me/5511913169561?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20fazer%20um%20pedido%20%F0%9F%94%A5" target="_blank" rel="noopener">
@@ -213,7 +202,7 @@
     <div>
       <span class="badge"><span class="stars">★★★★★</span> 5,0 · 198 avaliações no Google</span>
       <h1>A brasa que<br>virou <span class="lit">lenda</span><br>em Guarulhos</h1>
-      <p class="sub">Artesanais suculentos, a Fire Box de fritas com cheddar e bacon, e sobremesa de respeito. Peça agora pelo WhatsApp — todo dia até meia-noite.</p>
+      <p class="sub">Artesanais suculentos, a Batata Fire Box com cheddar e bacon, combos pra turma e milk shakes. Peça agora — todo dia até meia-noite.</p>
       <div class="hero-cta">
         <a class="btn" href="https://wa.me/5511913169561?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20fazer%20um%20pedido%20%F0%9F%94%A5" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.945C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 018.413 3.488 11.82 11.82 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 001.51 5.26l-.999 3.648 3.978-1.019z"/></svg>
@@ -222,15 +211,15 @@
         <a class="btn btn-ghost" href="#cardapio">Ver cardápio</a>
       </div>
       <div class="hero-meta">
-        <span><i class="dot"></i> Entrega e retirada</span>
-        <span><i class="dot"></i> Todo dia até 00h</span>
+        <span><i class="dot"></i> WhatsApp, iFood e 99Food</span>
+        <span><i class="dot"></i> Todo dia até meia-noite</span>
         <span><i class="dot"></i> Jd. Terezópolis</span>
       </div>
     </div>
     <div class="hero-photo">
       <div class="glow"></div>
-      <img src="assets/hero.jpg" alt="Combo Fire Burguer: dois artesanais com a Fire Box de fritas com cheddar e bacon" width="440" height="550">
-      <span class="tag">🔥 A famosa Fire Box</span>
+      <img src="assets/hero-explode.jpg" alt="Hambúrguer artesanal Fire Burguer montado camada por camada" width="440" height="440">
+      <span class="tag">🔥 Montado na hora</span>
     </div>
   </div>
 </section>
@@ -239,7 +228,7 @@
   <div class="wrap">
     <div><b>Na brasa</b><small>Sabor defumado de verdade</small></div>
     <div><b>Até meia-noite</b><small>Todo santo dia</small></div>
-    <div><b>Pelo WhatsApp</b><small>Pedido rápido, sem app</small></div>
+    <div><b>Entrega rápida</b><small>WhatsApp, iFood e 99Food</small></div>
   </div>
 </div>
 
@@ -253,74 +242,86 @@
     </div>
     <div class="menu">
       <article class="card">
-        <div class="ph"><img src="assets/hero.jpg" alt="Fire Box" loading="lazy"></div>
+        <div class="ph"><img src="assets/hero.jpg" alt="Box Cheddar 2.0" loading="lazy"></div>
         <div class="body"><span class="tag">O MAIS PEDIDO</span>
-          <div class="top"><h3>Fire Box</h3><span class="price">R$ 49</span></div>
-          <p>Dois artesanais na brasa + a lendária Fire Box: fritas cobertas de cheddar cremoso e farofa de bacon. Pra dividir (ou não).</p>
+          <div class="top"><h3>Box Cheddar 2.0</h3><span class="price">R$ 80,99</span></div>
+          <p>2 burgers com 2 carnes cada, bacon, cebola caramelizada e cheddar melt + batata frita com cheddar e bacon. Pra dividir.</p>
         </div>
       </article>
       <article class="card">
-        <div class="ph"><img src="assets/m-carnelouca.jpg" alt="Burger de costela com cream cheese" loading="lazy"></div>
+        <div class="ph"><img src="assets/m-carnelouca.jpg" alt="Box Nordestino" loading="lazy"></div>
         <div class="body"><span class="tag">ASSINATURA</span>
-          <div class="top"><h3>Costela Cremosa</h3><span class="price">R$ 36</span></div>
-          <p>Costela desfiada, cheddar e aquele cream cheese cremoso no pão brioche dourado. Suculento do começo ao fim.</p>
+          <div class="top"><h3>Box Nordestino</h3><span class="price">R$ 86,99</span></div>
+          <p>2 burgers de carne seca desfiada, catupiry original e cebola roxa no brioche + 2 porções à sua escolha.</p>
         </div>
       </article>
       <article class="card">
-        <div class="ph"><img src="assets/m-double.jpg" alt="Double Smash" loading="lazy"></div>
+        <div class="ph"><img src="assets/m-double.jpg" alt="Fire Burguer 3.0" loading="lazy"></div>
         <div class="body">
-          <div class="top"><h3>Double Smash</h3><span class="price">R$ 32</span></div>
-          <p>Dois smashs suculentos, cheddar duplo derretido e maionese da casa no brioche selado na chapa.</p>
+          <div class="top"><h3>Fire Burguer 3.0</h3><span class="price">R$ 45,99</span></div>
+          <p>Combo: 3 smashs de 100g, cheddar derretido e a famosa maionese da casa + batata + refri.</p>
         </div>
       </article>
       <article class="card">
-        <div class="ph"><img src="assets/m-classic.jpg" alt="Classic com fritas" loading="lazy"></div>
+        <div class="ph"><img src="assets/m-classic.jpg" alt="Fire Clássico" loading="lazy"></div>
         <div class="body">
-          <div class="top"><h3>Classic + Fritas</h3><span class="price">R$ 29</span></div>
-          <p>Carne na brasa, queijo, alface e cebola roxa, com uma porção generosa de fritas crocantes.</p>
+          <div class="top"><h3>Fire Clássico</h3><span class="price">R$ 43,99</span></div>
+          <p>Combo: smash, cheddar, bacon crocante, alface, cebola roxa e tomate no brioche selado + batata + refri.</p>
         </div>
       </article>
       <article class="card">
-        <div class="ph"><img src="assets/m-combo.jpg" alt="Combo da galera" loading="lazy"></div>
+        <div class="ph"><img src="assets/m-firebox.jpg" alt="Batata Fire Box" loading="lazy"></div>
+        <div class="body"><span class="tag">A FAMOSA</span>
+          <div class="top"><h3>Batata Fire Box</h3><span class="price">R$ 39,99</span></div>
+          <p>Batata frita na caixa brotinho coberta de cheddar cremoso e bacon. Vicia de verdade.</p>
+        </div>
+      </article>
+      <article class="card">
+        <div class="ph"><img src="assets/m-combo.jpg" alt="Fire Porções" loading="lazy"></div>
         <div class="body">
-          <div class="top"><h3>Combo da Galera</h3><span class="price">R$ 69</span></div>
-          <p>Burgers + onion rings + palitos de mussarela + fritas no cheddar. O pedido certo pra turma.</p>
-        </div>
-      </article>
-      <article class="card">
-        <div class="ph"><img src="assets/m-dessert.jpg" alt="Copo Ovomaltine" loading="lazy"></div>
-        <div class="body"><span class="tag">SOBREMESA</span>
-          <div class="top"><h3>Copo Ovomaltine</h3><span class="price">R$ 18</span></div>
-          <p>Creme gelado com Ovomaltine crocante de verdade. O final feliz que todo pedido merece.</p>
+          <div class="top"><h3>Fire Porções</h3><span class="price">R$ 49,99</span></div>
+          <p>Caixa mix: batata, nuggets, onion rings e chicken supreme. O pedido certo pra turma.</p>
         </div>
       </article>
     </div>
+    <p class="menu-note">E ainda tem <b>milk shakes</b> — Ovomaltine, Ninho com Nutella, Paçoquita, Morango e mais. 🍦</p>
   </div>
 </section>
 
 <!-- GALERIA -->
 <section class="pad" id="galeria" style="background:var(--char2)">
   <div class="wrap">
-    <div class="shead">
-      <div class="eye">🔥 Direto da chapa</div>
-      <h2>Olha só isso</h2>
-      <p>Cada pedido sai caprichado. Dá só uma olhada no que te espera.</p>
-    </div>
+    <div class="shead"><div class="eye">🔥 Direto da chapa</div><h2>Olha só isso</h2><p>Cada pedido sai caprichado. Dá só uma olhada no que te espera.</p></div>
     <div class="gal">
-      <a href="assets/m-firebox.jpg" target="_blank" rel="noopener"><img src="assets/m-firebox.jpg" alt="Fire Box com fritas no cheddar" loading="lazy"></a>
+      <a href="assets/hero.jpg" target="_blank" rel="noopener"><img src="assets/hero.jpg" alt="Combo com fritas no cheddar" loading="lazy"></a>
+      <a href="assets/m-firebox.jpg" target="_blank" rel="noopener"><img src="assets/m-firebox.jpg" alt="Fire Box de fritas" loading="lazy"></a>
+      <a href="assets/m-double.jpg" target="_blank" rel="noopener"><img src="assets/m-double.jpg" alt="Smash duplo" loading="lazy"></a>
+      <a href="assets/m-dessert.jpg" target="_blank" rel="noopener"><img src="assets/m-dessert.jpg" alt="Milk shake de Ovomaltine" loading="lazy"></a>
+      <a href="assets/m-carnelouca.jpg" target="_blank" rel="noopener"><img src="assets/m-carnelouca.jpg" alt="Burger de carne desfiada" loading="lazy"></a>
       <a href="assets/g-1.jpg" target="_blank" rel="noopener"><img src="assets/g-1.jpg" alt="Combo com nuggets" loading="lazy"></a>
-      <a href="assets/m-double.jpg" target="_blank" rel="noopener"><img src="assets/m-double.jpg" alt="Double smash" loading="lazy"></a>
-      <a href="assets/m-dessert.jpg" target="_blank" rel="noopener"><img src="assets/m-dessert.jpg" alt="Sobremesa de Ovomaltine" loading="lazy"></a>
-      <a href="assets/m-carnelouca.jpg" target="_blank" rel="noopener"><img src="assets/m-carnelouca.jpg" alt="Burger de costela" loading="lazy"></a>
-      <a href="assets/g-2.jpg" target="_blank" rel="noopener"><img src="assets/g-2.jpg" alt="Embalagens Fire Burguer" loading="lazy"></a>
-      <a href="assets/m-classic.jpg" target="_blank" rel="noopener"><img src="assets/m-classic.jpg" alt="Classic com fritas" loading="lazy"></a>
-      <a href="assets/g-store.jpg" target="_blank" rel="noopener"><img src="assets/g-store.jpg" alt="Sacola Fire Burguer na loja" loading="lazy"></a>
+      <a href="assets/m-classic.jpg" target="_blank" rel="noopener"><img src="assets/m-classic.jpg" alt="Clássico com fritas" loading="lazy"></a>
+      <a href="assets/g-store.jpg" target="_blank" rel="noopener"><img src="assets/g-store.jpg" alt="Sacola Fire Burguer" loading="lazy"></a>
+    </div>
+  </div>
+</section>
+
+<!-- NOSSA CASA -->
+<section class="pad about">
+  <div class="wrap about-grid">
+    <div>
+      <div class="shead"><div class="eye">🔥 Nossa casa</div><h2>Gente de verdade,<br>sabor de verdade</h2></div>
+      <p>O Fire Burguer é aqui de Guarulhos, feito por quem ama o que faz. Cada pedido sai com o mesmo capricho que já rendeu <b>nota 5,0 no Google</b> — e aquele cheiro de brasa que o bairro todo conhece.</p>
+      <p>Salão aconchegante pra comer no local ou delivery quentinho na sua porta. Do nosso fogo pra sua mesa. 🔥</p>
+    </div>
+    <div class="about-ph">
+      <img src="assets/equipe.jpg" alt="Equipe do Fire Burguer na loja" loading="lazy">
+      <img src="assets/fachada.jpg" alt="Fachada do Fire Burguer em Guarulhos" loading="lazy">
     </div>
   </div>
 </section>
 
 <!-- ATENDENTE IA -->
-<section class="pad ai" id="ia">
+<section class="pad" id="ia">
   <div class="wrap ai-grid">
     <div>
       <div class="shead">
@@ -343,7 +344,7 @@
 </section>
 
 <!-- COMO PEDIR -->
-<section class="pad" id="pedir">
+<section class="pad" id="pedir" style="background:var(--char2)">
   <div class="wrap">
     <div class="shead"><div class="eye">🔥 Simples assim</div><h2>Pedir é fácil</h2><p>Do "bateu a fome" ao "tá na porta" em três passos.</p></div>
     <div class="steps">
@@ -355,7 +356,7 @@
 </section>
 
 <!-- LOCAL -->
-<section class="pad" id="local" style="background:var(--char2)">
+<section class="pad" id="local">
   <div class="wrap">
     <div class="shead"><div class="eye">📍 Onde a brasa acende</div><h2>Pertinho de você</h2><p>Em Guarulhos, no Jardim Terezópolis.</p></div>
     <div class="loc-grid">
@@ -397,7 +398,8 @@
     <div class="foot">
       <div class="brand"><svg class="fl" style="width:22px;height:26px"><use href="#flame"/></svg> FIRE<b>BURGUER</b></div>
       <div class="fr">
-        <a class="ig" href="https://www.instagram.com/fireburger.sp/" target="_blank" rel="noopener" aria-label="Instagram">
+        <a class="glink" href="https://www.google.com/maps/place/?q=place_id:ChIJoyvJftb1zpQRZM3CTr-BSjU" target="_blank" rel="noopener">⭐ Avalie no Google</a>
+        <a class="ig" href="https://www.instagram.com/fireburguer.ofc/" target="_blank" rel="noopener" aria-label="Instagram @fireburguer.ofc">
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.2c3.2 0 3.6 0 4.9.07 1.2.06 1.8.25 2.2.42.56.22.96.48 1.38.9.42.42.68.82.9 1.38.17.4.36 1 .42 2.2.06 1.3.07 1.7.07 4.9s0 3.6-.07 4.9c-.06 1.2-.25 1.8-.42 2.2a3.7 3.7 0 01-.9 1.38c-.42.42-.82.68-1.38.9-.4.17-1 .36-2.2.42-1.3.06-1.7.07-4.9.07s-3.6 0-4.9-.07c-1.2-.06-1.8-.25-2.2-.42a3.7 3.7 0 01-1.38-.9 3.7 3.7 0 01-.9-1.38c-.17-.4-.36-1-.42-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.07-4.9c.06-1.2.25-1.8.42-2.2.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.4-.17 1-.36 2.2-.42C8.4 2.2 8.8 2.2 12 2.2z"/></svg>
         </a>
         <small>R. Josefina Riedel de Barros, 210 · Guarulhos/SP · (11) 91316-9561</small>
@@ -414,10 +416,10 @@
 <script>
 const script=[
   {f:'bot',t:'Opa! 🔥 Aqui é a Fiama, do Fire Burguer. Bateu a fome? Me diz o que vai ser hoje 😋'},
-  {f:'user',t:'Quero a Fire Box e um copo de ovomaltine'},
-  {f:'bot',t:'Escolha certeira! 🍔🍟\n1x Fire Box — R$ 49\n1x Copo Ovomaltine — R$ 18\nVai bebida junto?'},
-  {f:'user',t:'manda uma coca lata'},
-  {f:'bot',t:'Fechou! 🥤 Anotado.\n\n🧾 Seu pedido:\n• 1x Fire Box\n• 1x Copo Ovomaltine\n• 1x Coca lata\nTotal: R$ 73\n\nÉ entrega ou retirada?'},
+  {f:'user',t:'Quero um Fire Clássico'},
+  {f:'bot',t:'Boa escolha! 🍔 Fire Clássico (combo com batata + refri) — R$ 43,99. Vai bebida ou prefere o refri do combo?'},
+  {f:'user',t:'manda uma coca lata também'},
+  {f:'bot',t:'Fechou! 🥤\n\n🧾 Seu pedido:\n• 1x Fire Clássico (combo)\n• 1x Coca lata\nTotal: R$ 50,49\n\nÉ entrega ou retirada?'},
   {f:'user',t:'entrega, jardim terezópolis'},
   {f:'bot',t:'Perfeito! Entrega em ~35 min 🛵\nJá mandei pro fogo. Qualquer novidade te aviso por aqui. Valeu! 🔥'}
 ];
