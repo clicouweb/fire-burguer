@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fire Burguer · Hambúrguer na brasa em Guarulhos</title>
+<meta name="description" content="Hambúrgueres artesanais na brasa, batata Fire Box e aquela sobremesa que virou lenda. Peça pelo WhatsApp. Guarulhos, aberto todo dia até meia-noite.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,600;0,800;0,900&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --char:#140d0a; --char2:#1d1310; --char3:#271a15;
+    --ember:#ff5a1f; --flame:#ffb02e; --coal:#c0181c;
+    --cream:#fbf1e3; --smoke:#b6a79d; --line:rgba(251,241,227,.12);
+    --maxw:1080px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Figtree',system-ui,sans-serif;
+    background:var(--char); color:var(--cream);
+    line-height:1.55; -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.display{font-family:'Archivo',sans-serif;line-height:1.02;letter-spacing:-.02em}
+  a{color:inherit;text-decoration:none}
+  img,svg{display:block;max-width:100%}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 22px}
+  section{position:relative}
+
+  /* ---------- Buttons ---------- */
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;
+    font-family:'Figtree';font-weight:700;font-size:1.02rem;
+    padding:15px 26px;border-radius:999px;border:0;cursor:pointer;
+    background:linear-gradient(180deg,#25d366,#1aa851);color:#07240f;
+    box-shadow:0 10px 30px rgba(37,211,102,.35);
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .btn:hover{transform:translateY(-2px);box-shadow:0 16px 40px rgba(37,211,102,.45)}
+  .btn:focus-visible{outline:3px solid var(--flame);outline-offset:3px}
+  .btn svg{width:20px;height:20px}
+  .btn-ghost{background:transparent;color:var(--cream);border:1.5px solid var(--line);box-shadow:none}
+  .btn-ghost:hover{border-color:var(--ember);color:var(--flame)}
+
+  /* ---------- Header ---------- */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(20,13,10,.82);backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;height:66px}
+  .brand{display:flex;align-items:center;gap:10px;font-family:'Archivo';font-weight:900;font-size:1.25rem;letter-spacing:-.01em}
+  .brand .fl{width:26px;height:30px}
+  .brand b{color:var(--flame)}
+  .nav .btn{padding:11px 20px;font-size:.95rem}
+  .nav-links{display:none;gap:28px;font-weight:600;color:var(--smoke)}
+  .nav-links a:hover{color:var(--cream)}
+  @media(min-width:860px){.nav-links{display:flex}}
+
+  /* ---------- Hero ---------- */
+  .hero{padding:54px 0 40px;overflow:hidden}
+  .hero-grid{display:grid;gap:34px;align-items:center}
+  @media(min-width:860px){.hero-grid{grid-template-columns:1.05fr .95fr;gap:20px}}
+  .badge{
+    display:inline-flex;align-items:center;gap:9px;
+    background:var(--char3);border:1px solid var(--line);
+    padding:8px 15px;border-radius:999px;font-weight:600;font-size:.9rem;color:var(--cream)
+  }
+  .badge .stars{color:var(--flame);letter-spacing:2px}
+  .hero h1{
+    font-size:clamp(2.7rem,8.5vw,4.6rem);font-weight:900;margin:22px 0 0;
+    text-transform:uppercase;
+  }
+  .hero h1 .lit{
+    color:transparent;background:linear-gradient(180deg,var(--flame),var(--ember) 60%,var(--coal));
+    -webkit-background-clip:text;background-clip:text;
+    display:inline-block;
+  }
+  .hero p.sub{font-size:1.14rem;color:var(--smoke);max-width:46ch;margin:18px 0 28px}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:13px;align-items:center}
+  .hero-meta{display:flex;gap:22px;margin-top:26px;flex-wrap:wrap;color:var(--smoke);font-size:.92rem;font-weight:600}
+  .hero-meta span{display:flex;align-items:center;gap:8px}
+  .hero-meta .dot{width:7px;height:7px;border-radius:50%;background:var(--ember);box-shadow:0 0 10px var(--ember)}
+
+  /* hero art */
+  .art{position:relative;justify-self:center;width:min(430px,86vw);aspect-ratio:1/1}
+  .art .glow{position:absolute;inset:-6% -6% -14% -6%;
+    background:radial-gradient(60% 55% at 50% 72%,rgba(255,90,31,.55),rgba(255,90,31,0) 70%);
+    filter:blur(6px);z-index:0}
+  .art svg{position:relative;z-index:1;width:100%;height:100%;filter:drop-shadow(0 26px 40px rgba(0,0,0,.5))}
+
+  /* ---------- Strip ---------- */
+  .strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--char2)}
+  .strip .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+  .strip div{padding:20px 14px;text-align:center;border-right:1px solid var(--line)}
+  .strip div:last-child{border-right:0}
+  .strip b{display:block;font-family:'Archivo';font-weight:800;color:var(--flame);font-size:1.05rem}
+  .strip small{color:var(--smoke);font-size:.82rem;font-weight:600}
+  @media(max-width:560px){.strip b{font-size:.92rem}.strip small{font-size:.72rem}}
+
+  /* ---------- Section heads ---------- */
+  .shead{max-width:40ch}
+  .shead h2{font-size:clamp(2rem,5.5vw,3rem);font-weight:900;text-transform:uppercase}
+  .shead p{color:var(--smoke);margin-top:12px;font-size:1.05rem}
+  .pad{padding:64px 0}
+
+  /* ---------- Menu ---------- */
+  .menu-list{margin-top:34px;display:grid;gap:14px}
+  .item{
+    display:grid;grid-template-columns:1fr auto;align-items:start;gap:18px;
+    padding:20px 22px;border-radius:18px;background:var(--char2);
+    border:1px solid var(--line);transition:border-color .2s,transform .2s
+  }
+  .item:hover{border-color:rgba(255,90,31,.5);transform:translateY(-2px)}
+  .item h3{font-size:1.28rem;font-weight:800}
+  .item h3 .tag{font-family:'Figtree';font-size:.66rem;font-weight:700;vertical-align:middle;
+    background:var(--coal);color:#fff;padding:3px 8px;border-radius:6px;margin-left:8px;letter-spacing:.04em}
+  .item p{color:var(--smoke);font-size:.96rem;margin-top:5px;max-width:52ch}
+  .price{font-family:'Archivo';font-weight:800;font-size:1.3rem;color:var(--flame);white-space:nowrap}
+
+  /* ---------- AI section ---------- */
+  .ai{background:linear-gradient(180deg,var(--char2),var(--char))}
+  .ai-grid{display:grid;gap:40px;align-items:center}
+  @media(min-width:900px){.ai-grid{grid-template-columns:1fr auto}}
+  .ai-feats{margin-top:24px;display:grid;gap:14px}
+  .feat{display:flex;gap:13px;align-items:flex-start}
+  .feat .ic{flex:0 0 36px;height:36px;border-radius:10px;background:var(--char3);
+    display:grid;place-items:center;color:var(--flame);font-size:1.1rem;border:1px solid var(--line)}
+  .feat b{font-weight:700}
+  .feat small{display:block;color:var(--smoke);font-size:.9rem}
+
+  /* phone */
+  .phone{
+    width:320px;max-width:84vw;justify-self:center;
+    background:#0b141a;border-radius:38px;padding:12px;
+    border:1px solid rgba(255,255,255,.08);
+    box-shadow:0 30px 60px rgba(0,0,0,.55);
+  }
+  .phone-top{display:flex;align-items:center;gap:10px;background:#1f2c33;
+    border-radius:28px 28px 10px 10px;padding:12px 16px}
+  .phone-top .av{width:38px;height:38px;border-radius:50%;
+    background:linear-gradient(135deg,var(--ember),var(--coal));display:grid;place-items:center;font-size:1.1rem}
+  .phone-top .nm{font-weight:700;font-size:.95rem;color:#fff;line-height:1.2}
+  .phone-top .nm small{display:block;color:#8aa;font-weight:500;font-size:.72rem}
+  .chat{
+    background:#0b141a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Ccircle cx='20' cy='20' r='1' fill='%23ffffff08'/%3E%3C/svg%3E");
+    height:430px;overflow:hidden;padding:16px 12px;display:flex;flex-direction:column;gap:9px
+  }
+  .msg{max-width:80%;padding:9px 13px;border-radius:14px;font-size:.9rem;line-height:1.4;
+    animation:pop .25s ease;white-space:pre-line}
+  .msg.bot{background:#1f2c33;color:#eaf2f2;align-self:flex-start;border-top-left-radius:4px}
+  .msg.user{background:#055e4a;color:#eafff5;align-self:flex-end;border-top-right-radius:4px}
+  .typing{align-self:flex-start;background:#1f2c33;padding:12px 15px;border-radius:14px;border-top-left-radius:4px;display:flex;gap:4px}
+  .typing i{width:7px;height:7px;border-radius:50%;background:#7d9;opacity:.6;animation:blink 1.2s infinite}
+  .typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}
+  @keyframes blink{0%,60%,100%{opacity:.25;transform:translateY(0)}30%{opacity:1;transform:translateY(-3px)}}
+  @keyframes pop{from{opacity:0;transform:translateY(6px) scale(.98)}to{opacity:1;transform:none}}
+  .replay{margin-top:14px;display:inline-flex;align-items:center;gap:8px;background:none;border:1px solid var(--line);
+    color:var(--smoke);padding:9px 16px;border-radius:999px;cursor:pointer;font-family:'Figtree';font-weight:600;font-size:.85rem}
+  .replay:hover{color:var(--flame);border-color:var(--flame)}
+
+  /* ---------- Steps ---------- */
+  .steps{display:grid;gap:18px;margin-top:34px}
+  @media(min-width:760px){.steps{grid-template-columns:repeat(3,1fr)}}
+  .step{padding:26px 22px;border-radius:18px;background:var(--char2);border:1px solid var(--line);position:relative}
+  .step .n{font-family:'Archivo';font-weight:900;font-size:2.4rem;color:transparent;
+    -webkit-text-stroke:1.5px var(--ember);line-height:1}
+  .step h3{font-size:1.2rem;margin:14px 0 6px;font-weight:800}
+  .step p{color:var(--smoke);font-size:.95rem}
+
+  /* ---------- Location ---------- */
+  .loc-grid{display:grid;gap:26px;margin-top:34px}
+  @media(min-width:820px){.loc-grid{grid-template-columns:1fr 1.1fr}}
+  .loc-card{background:var(--char2);border:1px solid var(--line);border-radius:18px;padding:26px}
+  .loc-row{display:flex;gap:13px;padding:14px 0;border-bottom:1px solid var(--line)}
+  .loc-row:last-child{border-bottom:0}
+  .loc-row .ic{color:var(--flame);font-size:1.1rem;flex:0 0 22px}
+  .loc-row b{display:block;font-weight:700}
+  .loc-row small{color:var(--smoke)}
+  .map{border-radius:18px;overflow:hidden;border:1px solid var(--line);min-height:260px;background:var(--char3)}
+  .map iframe{width:100%;height:100%;min-height:300px;border:0;filter:grayscale(.3) contrast(1.05)}
+
+  /* ---------- Final CTA ---------- */
+  .final{text-align:center;padding:76px 0;
+    background:radial-gradient(70% 120% at 50% 0%,rgba(255,90,31,.22),rgba(255,90,31,0) 60%)}
+  .final h2{font-size:clamp(2.2rem,6.5vw,3.6rem);font-weight:900;text-transform:uppercase}
+  .final p{color:var(--smoke);margin:16px auto 30px;max-width:40ch;font-size:1.1rem}
+
+  /* ---------- Footer ---------- */
+  footer{border-top:1px solid var(--line);background:var(--char2);padding:40px 0 30px}
+  .foot{display:flex;flex-wrap:wrap;gap:22px;justify-content:space-between;align-items:center}
+  .foot .brand{font-size:1.1rem}
+  .foot small{color:var(--smoke);font-size:.85rem}
+  .credit{margin-top:22px;padding-top:18px;border-top:1px solid var(--line);
+    text-align:center;color:var(--smoke);font-size:.82rem}
+  .credit a{color:var(--flame);font-weight:600}
+
+  /* ---------- Floating WA ---------- */
+  .fab{position:fixed;right:18px;bottom:18px;z-index:60;width:58px;height:58px;border-radius:50%;
+    background:linear-gradient(180deg,#25d366,#1aa851);display:grid;place-items:center;
+    box-shadow:0 10px 30px rgba(37,211,102,.5);animation:bob 2.6s ease-in-out infinite}
+  .fab svg{width:30px;height:30px}
+  @keyframes bob{50%{transform:translateY(-6px)}}
+  @media(min-width:860px){.fab{display:none}}
+
+  @media(prefers-reduced-motion:reduce){
+    *{animation:none!important;scroll-behavior:auto!important;transition:none!important}
+  }
+</style>
+</head>
+<body>
+
+<!-- flame icon reused -->
+<svg width="0" height="0" style="position:absolute"><symbol id="flame" viewBox="0 0 24 28">
+  <path d="M12 0c1 5-3 6-3 10 0 2 1 3 1 3s-3-1-4-4c-2 3-3 5-3 8a9 9 0 0018 0c0-5-4-8-5-12-1 3-3 3-3 1 0-3 2-4 2-6z"
+  fill="url(#fg)"/>
+  <defs><linearGradient id="fg" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#ffd24a"/><stop offset=".55" stop-color="#ff5a1f"/><stop offset="1" stop-color="#c0181c"/>
+  </linearGradient></defs>
+</symbol></svg>
+
+<header>
+  <div class="wrap nav">
+    <div class="brand"><svg class="fl"><use href="#flame"/></svg> FIRE<b>BURGUER</b></div>
+    <nav class="nav-links">
+      <a href="#cardapio">Cardápio</a>
+      <a href="#ia">Atendente IA</a>
+      <a href="#pedir">Como pedir</a>
+      <a href="#local">Onde estamos</a>
+    </nav>
+    <a class="btn" href="https://wa.me/5511913169561?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20fazer%20um%20pedido%20%F0%9F%94%A5" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.945C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 018.413 3.488 11.82 11.82 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 001.51 5.26l-.999 3.648 3.978-1.019z"/></svg>
+      Pedir
+    </a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="badge"><span class="stars">★★★★★</span> 5,0 · 198 avaliações no Google</span>
+      <h1>Direto da <span class="lit">brasa</span><br>pro seu delivery</h1>
+      <p class="sub">Hambúrgueres artesanais no ponto certo, a lendária Batata Fire Box e aquela sobremesa que vicia. Em Guarulhos, aberto todo dia até meia-noite.</p>
+      <div class="hero-cta">
+        <a class="btn" href="https://wa.me/5511913169561?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20fazer%20um%20pedido%20%F0%9F%94%A5" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.945C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 018.413 3.488 11.82 11.82 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 001.51 5.26l-.999 3.648 3.978-1.019z"/></svg>
+          Pedir no WhatsApp
+        </a>
+        <a class="btn btn-ghost" href="#cardapio">Ver cardápio</a>
+      </div>
+      <div class="hero-meta">
+        <span><i class="dot"></i> Entrega e retirada</span>
+        <span><i class="dot"></i> Todo dia até 00h</span>
+        <span><i class="dot"></i> Guarulhos · Jd. Terezópolis</span>
+      </div>
+    </div>
+    <div class="art" aria-hidden="true">
+      <div class="glow"></div>
+      <svg viewBox="0 0 400 400" role="img" aria-label="Hambúrguer na brasa">
+        <!-- bun top -->
+        <defs>
+          <linearGradient id="bunT" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#e8a24e"/><stop offset="1" stop-color="#c77a2b"/>
+          </linearGradient>
+          <linearGradient id="bunB" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#d98c3a"/><stop offset="1" stop-color="#a85f22"/>
+          </linearGradient>
+          <linearGradient id="pat" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#5b3320"/><stop offset="1" stop-color="#301609"/>
+          </linearGradient>
+        </defs>
+        <!-- plate glow handled by css -->
+        <!-- bun top -->
+        <path d="M70 150c0-55 48-92 130-92s130 37 130 92c0 10-6 16-18 16H88c-12 0-18-6-18-16z" fill="url(#bunT)"/>
+        <ellipse cx="150" cy="96" rx="11" ry="6" fill="#f3cf8f" opacity=".8"/>
+        <ellipse cx="205" cy="82" rx="11" ry="6" fill="#f3cf8f" opacity=".8"/>
+        <ellipse cx="258" cy="98" rx="11" ry="6" fill="#f3cf8f" opacity=".8"/>
+        <ellipse cx="180" cy="120" rx="11" ry="6" fill="#f3cf8f" opacity=".8"/>
+        <ellipse cx="238" cy="124" rx="11" ry="6" fill="#f3cf8f" opacity=".8"/>
+        <!-- lettuce -->
+        <path d="M66 168c14-12 26 6 40-4s26 8 40-2 28 8 42-2 28 8 42-2 26 8 40-3c10 10 2 25-10 25H78c-14 0-22-10-12-20z" fill="#5ba23b"/>
+        <!-- cheese -->
+        <path d="M78 196h244c6 0 8 6 3 9l-30 20c-3 2-3 8 0 10l-180-0c3-2 3-8 0-10l-40-20c-5-3-3-9 3-9z" fill="#ffb92e"/>
+        <path d="M120 215l25 18M200 214l-18 20M275 215l-24 18" stroke="#e89a18" stroke-width="5" stroke-linecap="round" opacity=".5"/>
+        <!-- patty -->
+        <rect x="74" y="232" width="252" height="40" rx="20" fill="url(#pat)"/>
+        <circle cx="110" cy="252" r="4" fill="#1b0c04"/><circle cx="170" cy="258" r="4" fill="#1b0c04"/>
+        <circle cx="240" cy="250" r="4" fill="#1b0c04"/><circle cx="300" cy="256" r="4" fill="#1b0c04"/>
+        <!-- bun bottom -->
+        <path d="M80 276h240c10 0 16 8 12 18-10 24-58 40-132 40S98 318 88 294c-4-10 2-18 12-18z" fill="url(#bunB)"/>
+        <!-- flames below -->
+        <g>
+          <path d="M150 330c-6-14 6-20 2-32 10 6 10 16 14 20 2-8-2-14 4-22 8 12 16 18 16 34 0 16-12 26-18 26s-14-8-18-26z" fill="url(#fg)" opacity=".95"/>
+          <path d="M210 338c-5-12 5-17 2-27 8 5 8 13 12 17 1-7-2-12 3-18 7 10 13 15 13 28 0 13-10 22-15 22s-11-6-15-22z" fill="url(#fg)"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- STRIP -->
+<div class="strip">
+  <div class="wrap">
+    <div><b>Na brasa</b><small>Sabor defumado de verdade</small></div>
+    <div><b>Até meia-noite</b><small>Todo santo dia</small></div>
+    <div><b>Pelo WhatsApp</b><small>Pedido rápido, sem app</small></div>
+  </div>
+</div>
+
+<!-- CARDÁPIO -->
+<section class="pad" id="cardapio">
+  <div class="wrap">
+    <div class="shead">
+      <h2>Os queridinhos</h2>
+      <p>Uma amostra do que sai da nossa chapa. Monte o seu do jeitinho que você gosta.</p>
+    </div>
+    <div class="menu-list">
+      <div class="item">
+        <div><h3>X-On <span class="tag">O mais pedido</span></h3><p>Carne 180g na brasa, cheddar derretido, bacon crocante e o molho secreto da casa.</p></div>
+        <div class="price">R$ 29</div>
+      </div>
+      <div class="item">
+        <div><h3>Fire Classic</h3><p>Carne 150g, queijo prato, alface, tomate e maionese especial no pão brioche.</p></div>
+        <div class="price">R$ 24</div>
+      </div>
+      <div class="item">
+        <div><h3>Smash Duplo</h3><p>Dois smashs suculentos, cheddar duplo, picles e cebola caramelizada.</p></div>
+        <div class="price">R$ 32</div>
+      </div>
+      <div class="item">
+        <div><h3>Batata Fire Box <span class="tag">Assinatura</span></h3><p>Porção generosa coberta com cheddar cremoso e bacon. Vai um pra mesa? Vai dois.</p></div>
+        <div class="price">R$ 22</div>
+      </div>
+      <div class="item">
+        <div><h3>Birthday Cake</h3><p>A sobremesa que virou lenda. Doce na medida pra fechar com chave de ouro.</p></div>
+        <div class="price">R$ 18</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ATENDENTE IA -->
+<section class="pad ai" id="ia">
+  <div class="wrap ai-grid">
+    <div>
+      <div class="shead">
+        <h2>Fiama, sua atendente<br>no WhatsApp 🔥</h2>
+        <p>Uma atendente de IA que responde na hora, anota o pedido inteirinho e nunca deixa o cliente no vácuo — nem de madrugada, nem no movimento da sexta.</p>
+      </div>
+      <div class="ai-feats">
+        <div class="feat"><div class="ic">⚡</div><div><b>Responde em segundos, 24h</b><small>Enquanto você cuida da chapa, ela cuida do atendimento.</small></div></div>
+        <div class="feat"><div class="ic">🧾</div><div><b>Anota o pedido completo</b><small>Monta o resumo com valores e já passa pra cozinha.</small></div></div>
+        <div class="feat"><div class="ic">📈</div><div><b>Nenhum cliente perdido</b><small>Chega de mensagem sem resposta na hora do aperto.</small></div></div>
+      </div>
+    </div>
+
+    <div class="phone">
+      <div class="phone-top">
+        <div class="av">🔥</div>
+        <div class="nm">Fire Burguer · Fiama<small>online agora</small></div>
+      </div>
+      <div class="chat" id="chat" aria-label="Demonstração de conversa com a atendente de IA"></div>
+      <div style="text-align:center"><button class="replay" id="replay">↻ Ver de novo</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- COMO PEDIR -->
+<section class="pad" id="pedir" style="background:var(--char2)">
+  <div class="wrap">
+    <div class="shead"><h2>Pedir é fácil</h2><p>Do "bateu a fome" ao "tá na porta" em três passos.</p></div>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><h3>Escolha</h3><p>Monte seu combo do jeito que você ama, direto pelo cardápio.</p></div>
+      <div class="step"><div class="n">2</div><h3>Chame no zap</h3><p>A Fiama confirma tudo rapidinho e te passa o valor na hora.</p></div>
+      <div class="step"><div class="n">3</div><h3>Receba quentinho</h3><p>Entrega na sua casa ou retirada na loja. Simples assim.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- LOCAL -->
+<section class="pad" id="local">
+  <div class="wrap">
+    <div class="shead"><h2>Onde a brasa acende</h2><p>Pertinho de você, em Guarulhos.</p></div>
+    <div class="loc-grid">
+      <div class="loc-card">
+        <div class="loc-row"><div class="ic">📍</div><div><b>Endereço</b><small>R. Josefina Riedel de Barros, 210 — Jardim Terezópolis, Guarulhos/SP</small></div></div>
+        <div class="loc-row"><div class="ic">🕗</div><div><b>Horário</b><small>Todos os dias · até meia-noite</small></div></div>
+        <div class="loc-row"><div class="ic">💬</div><div><b>WhatsApp</b><small>(11) 91316-9561</small></div></div>
+        <div class="loc-row"><div class="ic">⭐</div><div><b>Avaliação</b><small>5,0 no Google · 198 avaliações</small></div></div>
+        <div style="margin-top:18px">
+          <a class="btn" href="https://wa.me/5511913169561?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20fazer%20um%20pedido%20%F0%9F%94%A5" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.945C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 018.413 3.488 11.82 11.82 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 001.51 5.26l-.999 3.648 3.978-1.019z"/></svg>
+            Chamar no WhatsApp
+          </a>
+        </div>
+      </div>
+      <div class="map">
+        <iframe loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          src="https://www.google.com/maps?q=Fire%20Burguer%2C%20Rua%20Josefina%20Riedel%20de%20Barros%2C%20210%2C%20Guarulhos%20SP&output=embed"
+          title="Mapa Fire Burguer"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final">
+  <div class="wrap">
+    <h2>Bateu a fome?</h2>
+    <p>A brasa já tá acesa. Faz seu pedido agora mesmo.</p>
+    <a class="btn" href="https://wa.me/5511913169561?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20fazer%20um%20pedido%20%F0%9F%94%A5" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.945C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 018.413 3.488 11.82 11.82 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 001.51 5.26l-.999 3.648 3.978-1.019z"/></svg>
+      Pedir no WhatsApp
+    </a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div class="brand"><svg class="fl" style="width:22px;height:26px"><use href="#flame"/></svg> FIRE<b>BURGUER</b></div>
+      <small>R. Josefina Riedel de Barros, 210 · Guarulhos/SP · (11) 91316-9561</small>
+    </div>
+    <div class="credit">Criação de site &amp; atendente de IA: <a href="https://wa.me/5567992431483" target="_blank" rel="noopener">Clicou Web</a></div>
+  </div>
+</footer>
+
+<a class="fab" href="https://wa.me/5511913169561?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20fazer%20um%20pedido%20%F0%9F%94%A5" target="_blank" rel="noopener" aria-label="Pedir no WhatsApp">
+  <svg viewBox="0 0 24 24" fill="#07240f"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.945C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 018.413 3.488 11.82 11.82 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 001.51 5.26l-.999 3.648 3.978-1.019z"/></svg>
+</a>
+
+<script>
+const script=[
+  {f:'bot',t:'Opa! 🔥 Aqui é a Fiama, do Fire Burguer. Bateu a fome? Me diz o que vai ser hoje 😋'},
+  {f:'user',t:'Quero um X-On e uma batata'},
+  {f:'bot',t:'Escolha certeira! 🍔\n1x X-On — R$ 29\n1x Batata Fire Box — R$ 22\nVai bebida junto?'},
+  {f:'user',t:'manda uma coca lata'},
+  {f:'bot',t:'Fechou! 🥤 Anotado.\n\n🧾 Seu pedido:\n• 1x X-On\n• 1x Batata Fire Box\n• 1x Coca lata\nTotal: R$ 58\n\nÉ entrega ou retirada?'},
+  {f:'user',t:'entrega, jardim terezópolis'},
+  {f:'bot',t:'Perfeito! Entrega em ~35 min 🛵\nJá mandei pro fogo. Qualquer novidade te aviso por aqui. Valeu! 🔥'}
+];
+const chat=document.getElementById('chat');
+let timers=[];
+function clearAll(){timers.forEach(clearTimeout);timers=[];chat.innerHTML='';}
+function addMsg(m){const d=document.createElement('div');d.className='msg '+m.f;d.textContent=m.t;chat.appendChild(d);chat.scrollTop=chat.scrollHeight;}
+function typing(){const d=document.createElement('div');d.className='typing';d.innerHTML='<i></i><i></i><i></i>';chat.appendChild(d);chat.scrollTop=chat.scrollHeight;return d;}
+const reduce=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+function play(){
+  clearAll();
+  if(reduce){script.forEach(addMsg);return;}
+  let delay=400;
+  script.forEach((m)=>{
+    if(m.f==='bot'){
+      timers.push(setTimeout(()=>{const tp=typing();
+        timers.push(setTimeout(()=>{tp.remove();addMsg(m);},900));},delay));
+      delay+=900+Math.min(m.t.length*22,1600)+500;
+    }else{
+      timers.push(setTimeout(()=>addMsg(m),delay));
+      delay+=Math.min(m.t.length*55,1400)+500;
+    }
+  });
+}
+document.getElementById('replay').addEventListener('click',play);
+const io=new IntersectionObserver((e)=>{e.forEach(x=>{if(x.isIntersecting){play();io.disconnect();}})},{threshold:.4});
+io.observe(document.getElementById('chat'));
+</script>
+</body>
+</html>
